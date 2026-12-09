@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The deck lives in `src/deck/`: `code.ts` (original Python code, per-line notes, simulation logic), `quiz.ts`, `ui.tsx` (shared slide pieces), `slides.tsx` (slide components + `SLIDES` registry), `Deck.tsx` (shell). Why: adding a slide is one registry entry.
+- Slides render at 1920x1080 inside `.slide-content` and scale to fit; on portrait phones a media query in `src/styles.css` turns the slide into a scrolling page with smaller `--slide-*` tokens. Why: one slide component serves projector and phone; never add a second scaling system.
+- Slide type and spacing use the semantic classes and `--slide-*` tokens in `src/styles.css`, not Tailwind `text-*` sizes. Why: the tokens are the deck's master.
+- `CODE` in `src/deck/code.ts` is the user's original code and is never edited; every non-blank line needs a `LINE_NOTES` entry (`src/test/deck.test.ts` enforces it).
+- The current slide is the `?slide=N` search param on `/`. Why: refresh and shared links keep the place.
